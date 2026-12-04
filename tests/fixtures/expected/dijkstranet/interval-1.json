@@ -1,0 +1,79 @@
+{
+  "id": "interval-1",
+  "proves": "Account balance interval (body key 26, both bounds) and starting account balance interval (key 27, exact 0) on a registered stake account",
+  "network": "dijkstra",
+  "networkMagic": 6,
+  "block": {
+    "eraTag": 8,
+    "era": "dijkstra",
+    "blockNo": 183811,
+    "slot": 3850022,
+    "hash": "6d28195a470136c8ef275b52a9581d0e685c75811658aa64f2a7daef6f5d04ae",
+    "prevHash": "43d9808fdf877b7126f5a39c986d3f908702fd3e5d6f16c31c9b11a86fe3e3ad",
+    "headerBodyElements": 10,
+    "headerVersionInfo": {
+      "highestSupportedMajor": 12,
+      "softwareTag": 0
+    },
+    "blockBodySize": 309,
+    "blockBodyHash": "8a5bed836da0c9f20e9a08f9028ab4a01d80038ab5f22c63b9604937c2bb1365",
+    "issuerVkey": "6ae790e613f9cb9d9a7d729d4c84f8cb3f7400658852666382e1ef992eeff246",
+    "bytes": 1169,
+    "blockElements": 2,
+    "bodyShape": {
+      "elements": 3,
+      "transactions": 1,
+      "leiosCertificate": null,
+      "perasCertificate": null
+    },
+    "txCount": 1
+  },
+  "transactions": [
+    {
+      "index": 0,
+      "id": "814836fcf6b22d3ab33d7ad71cfc0170fd6ea20dae9038ae2689b85ece206a63",
+      "bodyKeys": [
+        0,
+        1,
+        2,
+        26,
+        27
+      ],
+      "inputs": [
+        "f24a55086d3be6f1b5053854d723bb054cdacd5235a9461df7cdf2b7fb0b707f#0"
+      ],
+      "outputCount": 1,
+      "outputLovelace": "9997456549",
+      "fee": 173201,
+      "key26": {
+        "@map": [
+          [
+            "h'e015dabc2b332881d736582a8373fc8abf0330ccbfc7fc920cca7eca0d'",
+            [
+              0,
+              1000000
+            ]
+          ]
+        ]
+      },
+      "key27": {
+        "@map": [
+          [
+            "h'e015dabc2b332881d736582a8373fc8abf0330ccbfc7fc920cca7eca0d'",
+            0
+          ]
+        ]
+      },
+      "witnesses": {
+        "keys": [
+          0
+        ],
+        "vkeyWitnessCount": 1
+      },
+      "auxiliaryData": null,
+      "isValid": true,
+      "txArrayElements": 4,
+      "blockTxBytes": 305
+    }
+  ]
+}

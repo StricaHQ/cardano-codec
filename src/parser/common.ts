@@ -1,5 +1,6 @@
 import { CborNode } from "@stricahq/cbors";
 import { Metadata, MetaDatum, NativeScript } from "../types/alonzoTypes";
+import { NativeScript as DijkstraNativeScript } from "../types/dijkstraTypes";
 import { bytes, entries, hex, int, items, num, text } from "../utils/node";
 
 // Metadata and native scripts nest far deeper than the call stack allows, so both are walked
@@ -96,7 +97,13 @@ export const parseNativeScripts = (nativeScripts: CborNode): Array<NativeScript>
   return data;
 };
 
-const parseNativeScriptLeaf = (script: Array<CborNode>, type: number): NativeScript => {
+// Dijkstra's native scripts are the earlier ones plus type 6, which only the dijkstra parser
+// reads: with `guards` false a type 6 throws.
+const parseNativeScriptLeaf = (
+  script: Array<CborNode>,
+  type: number,
+  guards: boolean
+): DijkstraNativeScript => {
   switch (type) {
     case 0: {
       const pubKey = hex(script[1]);
@@ -116,6 +123,20 @@ const parseNativeScriptLeaf = (script: Array<CborNode>, type: number): NativeScr
         invalidAfter,
       };
     }
+    case 6: {
+      if (!guards) {
+        throw new Error("Error parsing Native Script");
+      }
+      // (6, credential): credential = [0, addr_keyhash] / [1, script_hash]
+      const [credType, hash] = items(script[1]);
+      const hashType = num(credType);
+      if (hashType !== 0 && hashType !== 1) {
+        throw new Error("Error parsing Native Script");
+      }
+      return {
+        requireGuard: { type: hashType, hash: hex(hash) },
+      };
+    }
     default:
       throw new Error("Error parsing Native Script");
   }
@@ -126,10 +147,10 @@ type OpenNativeScript = {
   script: Array<CborNode>;
   type: 1 | 2 | 3;
   scripts: Array<CborNode>;
-  parsed: Array<NativeScript>;
+  parsed: Array<DijkstraNativeScript>;
 };
 
-const closeNativeScript = ({ script, type, parsed }: OpenNativeScript): NativeScript => {
+const closeNativeScript = ({ script, type, parsed }: OpenNativeScript): DijkstraNativeScript => {
   switch (type) {
     case 1:
       return { all: parsed };
@@ -140,13 +161,13 @@ const closeNativeScript = ({ script, type, parsed }: OpenNativeScript): NativeSc
   }
 };
 
-export const parseNativeScript = (nativeScript: CborNode): NativeScript => {
+const walkNativeScript = (nativeScript: CborNode, guards: boolean): DijkstraNativeScript => {
   const open: Array<OpenNativeScript> = [];
   let node = nativeScript;
   for (;;) {
     const script = items(node);
     const type = num(script[0]);
-    let value: NativeScript;
+    let value: DijkstraNativeScript;
     if (type === 1 || type === 2 || type === 3) {
       const container: OpenNativeScript = {
         script,
@@ -161,7 +182,7 @@ export const parseNativeScript = (nativeScript: CborNode): NativeScript => {
       }
       value = closeNativeScript(container);
     } else {
-      value = parseNativeScriptLeaf(script, type);
+      value = parseNativeScriptLeaf(script, type, guards);
     }
 
     // hand the script to its container, and each container this completes to the one around it
@@ -178,3 +199,11 @@ export const parseNativeScript = (nativeScript: CborNode): NativeScript => {
     }
   }
 };
+
+/** A Shelley to Conway native script (types 0 to 5); throws on any other type. */
+export const parseNativeScript = (nativeScript: CborNode): NativeScript =>
+  walkNativeScript(nativeScript, false) as NativeScript;
+
+/** A Dijkstra native script: types 0 to 5, and 6 `{ requireGuard: { type, hash } }`. */
+export const parseDijkstraNativeScript = (nativeScript: CborNode): DijkstraNativeScript =>
+  walkNativeScript(nativeScript, true);

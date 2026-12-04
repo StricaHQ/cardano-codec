@@ -1,0 +1,92 @@
+{
+  "id": "conway-1",
+  "proves": "Conway block (era tag 7) from epoch 14 with one tx carrying a 10-element pool registration (no BLS field)",
+  "network": "dijkstra",
+  "networkMagic": 6,
+  "block": {
+    "eraTag": 7,
+    "era": "conway",
+    "blockNo": 62296,
+    "slot": 1246397,
+    "hash": "28c85833ac5ddcb0359ae55c6bb97a9785503350d1aab45c65bb87d98bc20813",
+    "prevHash": "3fac1e77ed6b6d2dedbc63e043e8afe2601633eb1591cae45fe73d162d344cfb",
+    "headerBodyElements": 10,
+    "headerVersionInfo": {
+      "highestSupportedMajor": 12,
+      "softwareTag": 0
+    },
+    "blockBodySize": 751,
+    "blockBodyHash": "99a721128f2a5df76246bc9cf4c79eab9bd6d725313a78363ca59e0a5fa40cf1",
+    "issuerVkey": "13080b51e12536eddd57d27d5a4cb73d90e2db0aa35b54805f1da3fb2c4c39bb",
+    "bytes": 1609,
+    "blockElements": 5,
+    "invalidTransactions": [],
+    "txCount": 1
+  },
+  "transactions": [
+    {
+      "index": 0,
+      "id": "660e8372dbc99bb5cf5b3880cea4c6ccbab633dcd17cbe69dff1b8222f8ee9af",
+      "bodyKeys": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inputs": [
+        "ac6a9a0fa039a1c8d324188f9d9c78b1265830b22a3a2185874375a9e5964a19#0"
+      ],
+      "outputCount": 1,
+      "outputLovelace": "9497639606",
+      "fee": 188337,
+      "ttl": 1249985,
+      "certificates": [
+        {
+          "type": 3,
+          "kind": "pool_registration",
+          "elements": 10,
+          "operator": "fda73bbba534fae36ffbdccc69e42aa9e8d7b982877c5a9078614717",
+          "vrfKeyhash": "74ca3fc931d246f02869570abeb71fdfef41d96e7f42c7c310d1d9f9e7ccf94f",
+          "blsKey": "absent (Conway shape)",
+          "pledge": 9369000000,
+          "cost": 170000000,
+          "margin": [
+            1,
+            1
+          ],
+          "rewardAccount": "e0a20286d61cb56c690f4c0cb4800a512705931c402d054359bd72168f",
+          "rewardAccountBech32": "stake_test1uz3q9pkkrj6kc6g0fsxtfqq22ynstycugqks2s6eh4epdrc9u9lfh",
+          "owners": [
+            "8b82723f23655ee700bea0fb1f7528b08af5f3a6fa5e263779df5b1c"
+          ],
+          "relayCount": 1,
+          "metadata": {
+            "url": "https://tinyurl.com/mryrv2m9",
+            "hash": "19dcf5a17af5475da21aae1046a1bdae92ebac5e06e93e8c9a41b7a844fc6af8"
+          }
+        },
+        {
+          "type": 2,
+          "raw": [
+            2,
+            [
+              0,
+              "h'8b82723f23655ee700bea0fb1f7528b08af5f3a6fa5e263779df5b1c'"
+            ],
+            "h'fda73bbba534fae36ffbdccc69e42aa9e8d7b982877c5a9078614717'"
+          ]
+        }
+      ],
+      "witnesses": {
+        "keys": [
+          0
+        ],
+        "vkeyWitnessCount": 3
+      },
+      "auxiliaryData": null,
+      "isValid": true,
+      "reassembledTxBytes": 750
+    }
+  ]
+}

@@ -12,11 +12,11 @@
 [![dependencies](https://img.shields.io/badge/dependencies-2-brightgreen.svg)](https://github.com/StricaHQ/cardano-codec/blob/master/package.json)
 [![license](https://img.shields.io/npm/l/@stricahq/cardano-codec.svg)](./LICENSE)
 
-Cardano block and transaction parser for JavaScript. It turns the CBOR of blocks, transactions, witness sets and metadata into plain JavaScript data, with parsers for every era from Byron to Conway.
+Cardano block and transaction parser for JavaScript. It turns the CBOR of blocks, transactions, witness sets and metadata into plain JavaScript data, with parsers for every era from Byron to Dijkstra.
 
 Every hash it computes, from block hashes and transaction ids to script and datum hashes, covers the item's bytes as they were written on chain, never a re-encoding, so it matches the ledger's even for an item encoded in a non-canonical way. The bytes come from the annotation tree of [@stricahq/cbors](https://github.com/StricaHQ/cbors): you decode with cbors, and the parsers read its tree.
 
-- Blocks and transactions of Byron, Shelley, Allegra, Mary, Alonzo, Babbage and Conway, Conway governance included
+- Blocks and transactions of Byron, Shelley, Allegra, Mary, Alonzo, Babbage, Conway and Dijkstra, Conway governance and Dijkstra sub-transactions included
 - Amounts as decimal strings and integers beyond 2^53 as `bigint`, so neither loses precision
 - Native scripts and metadata of any depth, parsed without recursion
 - TypeScript types for every result
@@ -123,7 +123,7 @@ APIs and wallets usually hand transactions out as hex. cbors ships no hex helper
 In block-fetch, and in node-to-client chain-sync, a node sends each block as `[era, block]`. The inner node goes straight to a parser, and the era number says which one:
 
 ```js
-import { byron, alonzo, babbage, conway } from "@stricahq/cardano-codec";
+import { byron, alonzo, babbage, conway, dijkstra } from "@stricahq/cardano-codec";
 
 const parsers = [
   byron.parseEbBlock, // 0: Byron epoch boundary block
@@ -134,6 +134,7 @@ const parsers = [
   alonzo.parseBlock,  // 5: Alonzo
   babbage.parseBlock, // 6: Babbage
   conway.parseBlock,  // 7: Conway
+  dijkstra.parseBlock, // 8: Dijkstra
 ];
 
 const message = decodeAnnotated(payload, { maxDepth: Infinity }); // [era, block]
@@ -149,12 +150,42 @@ const block = parsers[message.at(0).value](message.at(1));
 | Shelley, Allegra, Mary, Alonzo | `alonzo.parseBlock` | `alonzo.parseTransaction` |
 | Babbage | `babbage.parseBlock` | `babbage.parseTransaction` |
 | Conway | `conway.parseBlock` | `conway.parseTransaction` |
+| Dijkstra | `dijkstra.parseBlock` | `dijkstra.parseTransaction` (body), `dijkstra.parseStandaloneTransaction` (whole transaction) |
 
-Each era also exports `parseHeader`, and Shelley onwards `parseWitnessMap` and `parseAuxiliaryData`, for parsing those items on their own. `common` has the metadata and native script parsers the Shelley-based eras share: `parseMetadata`, `parseNativeScript` and `parseNativeScripts`.
+Each era also exports `parseHeader`, and Shelley onwards `parseWitnessMap` and `parseAuxiliaryData`, for parsing those items on their own. `common` has the metadata and native script parsers the Shelley-based eras share: `parseMetadata`, `parseNativeScript` and `parseNativeScripts`, plus `parseDijkstraNativeScript`, which also reads Dijkstra's `require_guard` (type 6). `parseNativeScript` still throws on type 6.
 
 Block parsers are not interchangeable: `babbage.parseBlock` and `conway.parseBlock` read the Babbage header format, and throw on a Shelley to Alonzo block.
 
 Transaction parsers read the transactions of earlier eras too, except for what a later era removed. The babbage parser throws on an update proposal that sets a parameter Babbage dropped (`d`, `entropy`, `minUTxOValue`). The conway parser throws on any update proposal, and on genesis delegation and MIR certificates, all of which Conway removed. The parser of a transaction's own era always reads it.
+
+### Dijkstra
+
+A Dijkstra block is `[header, [transactions, leios_certificate / nil, peras_certificate / nil]]`, and each transaction in it carries its own witness set, auxiliary data and validity flag: `[body, witness_set, auxiliary_data / nil, is_valid]`. `dijkstra.parseBlock` returns each transaction with its body fields plus `witnesses`, `auxiliaryData` (`null` when absent) and `isValid`, and the block's `leiosCertificate` (`{ signers, signature }`) and `perasCertificate` (hex), each `null` when absent. A block or block body of any other length, or a Leios certificate that is not `[signers, signature]`, throws. It also keeps the Conway view over the same top-level transactions: `witnesses[i]`, `auxiliaryDataMap` and `invalidTransactions`. Every field of a Conway transaction is there too. The header is Dijkstra's own (below).
+
+The header body has 12 elements in the CDDL and 10 on a node without Leios. Element 9 is `[highestSupportedMajor, softwareTag]` in both, returned under those names in place of `protocolVersion`: its second number is a software tag, not a minor version. `containsLeiosCert` and `ebAnnouncement` (`{ hash, size }`, or `null` when nil) are read from a 12-element header and absent from a 10-element one. Any other length throws.
+
+A transaction outside a block is `[body, witness_set, auxiliary_data / nil]`, or `[body, witness_set, true, auxiliary_data / nil]`. That is the same length as a Shelley to Mary transaction, so pass it to the dijkstra parser when you know it is a Dijkstra one:
+
+```js
+const tx = dijkstra.parseStandaloneTransaction(decodeAnnotated(txBytes, { maxDepth: Infinity }));
+tx.hash;            // transaction id
+tx.witnesses;       // witness set
+tx.subTransactions; // [{ hash, inputs, outputs, …, witnesses, auxiliaryData }], if the body has key 23
+```
+
+What the dijkstra parser adds or changes over the conway one:
+
+- `subTransactions` (body key 23): each sub-transaction's body fields, with its id as `hash` over its body bytes as written, and its own `witnesses` and `auxiliaryData`. A sub-transaction body has no `fee`; one carrying key 2, 13, 16, 17, 23 or 27 throws. `dijkstra.parseSubTransactionBody` parses one on its own.
+- `guards` (key 14): `[{ type, hash }]` in written order, key hashes as type `0`. `requiredSigners` holds the key-hash guards' hashes in the same order, and is empty when every guard is a script. Both are absent when the body has no key 14. Guards that mix plain key hashes and credentials, or a credential type other than 0 or 1, throw.
+- `requiredTopLevelGuards` (key 24): `[{ type, hash, datum }]`, `datum` the Plutus data as written in hex, or `null`.
+- `directDeposits` (key 25): `[{ rewardAccount, amount }]`.
+- `accountBalanceIntervals` (key 26) and `startingAccountBalanceIntervals` (key 27): `[{ rewardAccount, lowerBound, upperBound, exactValue }]`. The `[lower, upper]` form sets the bounds (either may be `null`); the coin form sets `exactValue`.
+- A pool registration's `blsKey`: `{ publicKey, proofOfPossession }` on an 11-element certificate, `null` when that element is nil, absent on a 10-element one.
+- Plutus V4: witness set key 8 as `witnesses.plutusScriptsV4`, auxiliary data key 5 as `plutusScriptsV4`, script reference tag 4, cost model key 3 as `costMdls.plutusV4`, all hashed with prefix byte 4. Native script type 6 is `{ requireGuard: { type, hash } }`.
+- Redeemer tag 6, `RedeemerTag.GUARD`.
+- Protocol parameters 34 to 56, under the names the ledger gives them: `maxRefScriptSizePerBlock`, `maxRefScriptSizePerTx`, `refScriptCostStride`, `refScriptCostMultiplier`, `maxPledgeLeverage` (`null` when nil), `minPoolMargin`, `leiosAnnouncementPeriodLength`, `leiosVotePeriodLength`, `leiosDiffusionPeriodLength`, `leiosCommitteeSize`, `leiosQuorumStakeThreshold`, `maxEndorserBlockReferencesSize`, `maxEndorserBlockTxsSize`, `maxEndorserBlockExecutionUnits`, `maxRefScriptSizePerEndorserBlock`, `perasMinCandidateBlockAge`, `perasHealingFactor`, `perasCertBoost`, `perasTargetCommitteeSize`, `perasBootstrapRound` (`null` when nil), `perasQuorumThresholdSafetyMargin`, `refInputsCostPerMultiAssetByte` and `refInputsCostPerDatumByte`. All are numbers except the last two, which are coin values and so strings, like `minFeeA`.
+
+It throws on what Dijkstra removed: array-form redeemers, and certificate types 0 and 1.
 
 ## What you get back
 
@@ -200,7 +231,7 @@ A Conway stake registration and delegation, as `conway.parseTransaction()` retur
 }
 ```
 
-Every field that says what kind of thing something is comes back as the number the ledger's CDDL gives it, never a name: a certificate's `type` (`7` and `2` above), a credential's `type` (`0` a key hash, `1` a script), a script's `type` (`0` native, `1` to `3` Plutus V1 to V3), a redeemer's `tag`, and Conway's governance actions, voters, votes and DRep delegations. The matching `types.*` enum turns one back into a name to print: `types.ConwayTypes.HashType[0]` is `"ADDRESS"`.
+Every field that says what kind of thing something is comes back as the number the ledger's CDDL gives it, never a name: a certificate's `type` (`7` and `2` above), a credential's `type` (`0` a key hash, `1` a script), a script's `type` (`0` native, `1` to `4` Plutus V1 to V4), a redeemer's `tag`, and Conway's governance actions, voters, votes and DRep delegations. The matching `types.*` enum turns one back into a name to print: `types.ConwayTypes.HashType[0]` is `"ADDRESS"`.
 
 ### Hashes
 
@@ -208,7 +239,7 @@ The parsers compute these hashes, over the bytes as written:
 
 - the block hash: `header.body.hash`, or `header.hash` for Byron
 - the transaction id: a transaction's `hash`
-- the keys of a witness set's records: `vKeyWitnesses` and `bootstrapWitness` are keyed by the hash of the public key, `nativeScripts`, `plutusScripts`, `plutusScriptsV2` and `plutusScriptsV3` by script hash, and `plutusData` by datum hash
+- the keys of a witness set's records: `vKeyWitnesses` and `bootstrapWitness` are keyed by the hash of the public key, `nativeScripts`, `plutusScripts`, `plutusScriptsV2`, `plutusScriptsV3` and `plutusScriptsV4` by script hash, and `plutusData` by datum hash
 - an output's `scriptRef.hash`, and the `plutusDataHash` of an output with an inline datum
 
 The transaction above is signed with the payment and the stake key of its output's address, so its vkey witnesses are keyed by the two key hashes in that address:
@@ -250,7 +281,8 @@ Types for every parser result ship with the package:
 import type { CborNode } from "@stricahq/cbors";
 import { conway, types } from "@stricahq/cardano-codec";
 
-// types.ByronTypes, types.AlonzoTypes, types.BabbageTypes, types.ConwayTypes, types.OuroborosTypes
+// types.ByronTypes, types.AlonzoTypes, types.BabbageTypes, types.ConwayTypes, types.DijkstraTypes,
+// types.OuroborosTypes
 const parse = (block: CborNode): types.ConwayTypes.ConwayBlock => conway.parseBlock(block);
 ```
 
@@ -299,7 +331,7 @@ Also check:
 yarn test
 ```
 
-The specs parse real blocks and transactions of every era and check them against the values the ledger records for them and against snapshots of the full output. Synthetic CBOR covers the shapes no real fixture has.
+The specs parse real blocks and transactions of every era and check them against the values the ledger records for them and against snapshots of the full output. Synthetic CBOR covers the shapes no real fixture has. Dijkstra is checked against real DijkstraNet blocks and values found independently of this codec, and against hand-built CBOR for what no block has yet.
 
 ## API Doc
 
