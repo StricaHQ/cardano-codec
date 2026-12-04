@@ -1,0 +1,108 @@
+{
+  "id": "subtx-spend-1",
+  "proves": "Top-level tx spending both subtx-1 sub-transaction outputs by sub-tx hash; also carries one sub-transaction of its own",
+  "network": "dijkstra",
+  "networkMagic": 6,
+  "block": {
+    "eraTag": 8,
+    "era": "dijkstra",
+    "blockNo": 101807,
+    "slot": 2059395,
+    "hash": "e34b2cffd4d15d8582fc2924fcc8369918da19d4c730b169ae79a0c45e91831a",
+    "prevHash": "d3929351ff0ed68c23625990612951462275ac52ac85ee50b0c7c4ab47877b98",
+    "headerBodyElements": 10,
+    "headerVersionInfo": {
+      "highestSupportedMajor": 12,
+      "softwareTag": 0
+    },
+    "blockBodySize": 932,
+    "blockBodyHash": "50a74a1a58129f69579703a648ccf9f26cf4fad899d47e71efb4e704f774799a",
+    "issuerVkey": "4dc1f97115d80c18f767686cbfe48ac4843fab1b3133c5e127f815f38de2daed",
+    "bytes": 1792,
+    "blockElements": 2,
+    "bodyShape": {
+      "elements": 3,
+      "transactions": 1,
+      "leiosCertificate": null,
+      "perasCertificate": null
+    },
+    "txCount": 1
+  },
+  "transactions": [
+    {
+      "index": 0,
+      "id": "53d78059eb3ef662f533d373b16b7f54d9c5cb67d31efed3636564cf05c3faa7",
+      "bodyKeys": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        18,
+        23
+      ],
+      "inputs": [
+        "1777608f1e9ce0d46c5edef8ab86d44aa1cefdaf1657f6a699808c69e216569d#1",
+        "81538a1cce18928cedbc49c311d4f7f2fd912a84d44c0bdba3ddfbb5cb08857e#0",
+        "303b66a7cbb662a2e4def10d95faa127df44bef30b604df43137aca22ee21509#0"
+      ],
+      "outputCount": 3,
+      "outputLovelace": "7498296717",
+      "fee": 196169,
+      "ttl": 2061113,
+      "referenceInputs": [
+        "1777608f1e9ce0d46c5edef8ab86d44aa1cefdaf1657f6a699808c69e216569d#0"
+      ],
+      "certificates": [
+        {
+          "type": 7,
+          "raw": [
+            7,
+            [
+              0,
+              "h'edc52808d58a420ce2df3da8c7118c858c7aa136fa7b2b1baa3e81ed'"
+            ],
+            2000000
+          ]
+        }
+      ],
+      "witnesses": {
+        "keys": [
+          0
+        ],
+        "vkeyWitnessCount": 3
+      },
+      "auxiliaryData": null,
+      "subTransactions": [
+        {
+          "subIndex": 0,
+          "parentTxId": "53d78059eb3ef662f533d373b16b7f54d9c5cb67d31efed3636564cf05c3faa7",
+          "id": "09629fd913941385d8fd2fdb6ab8c5903e3e525ceb9d58fb5a70cf023b20de7f",
+          "bodyKeys": [
+            0,
+            1,
+            3
+          ],
+          "inputs": [
+            "1777608f1e9ce0d46c5edef8ab86d44aa1cefdaf1657f6a699808c69e216569d#0"
+          ],
+          "outputCount": 1,
+          "outputLovelace": "2499141088",
+          "ttl": 2061113,
+          "witnesses": {
+            "keys": [
+              0
+            ],
+            "vkeyWitnessCount": 1
+          },
+          "auxiliaryData": null,
+          "subTxArrayElements": 3,
+          "subTxBytes": 218
+        }
+      ],
+      "isValid": true,
+      "txArrayElements": 4,
+      "blockTxBytes": 928
+    }
+  ]
+}

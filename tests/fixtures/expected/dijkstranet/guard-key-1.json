@@ -1,0 +1,79 @@
+{
+  "id": "guard-key-1",
+  "proves": "Key-hash guard (body key 14 credential [0, keyhash]) plus a stake registration certificate",
+  "network": "dijkstra",
+  "networkMagic": 6,
+  "block": {
+    "eraTag": 8,
+    "era": "dijkstra",
+    "blockNo": 183787,
+    "slot": 3849708,
+    "hash": "c1284631092686f4faabcda716b6ce699801d6265c28c2ec21fc980b3e97111f",
+    "prevHash": "c73bd59535ead90c92aa430c9f2498d71480a14443ecab3b5cfc91b0b532a35d",
+    "headerBodyElements": 10,
+    "headerVersionInfo": {
+      "highestSupportedMajor": 12,
+      "softwareTag": 0
+    },
+    "blockBodySize": 415,
+    "blockBodyHash": "f99990376ea066d513a251faf25a5322f0dc361bc9749abe45f47ee6b5a43961",
+    "issuerVkey": "4dc1f97115d80c18f767686cbfe48ac4843fab1b3133c5e127f815f38de2daed",
+    "bytes": 1275,
+    "blockElements": 2,
+    "bodyShape": {
+      "elements": 3,
+      "transactions": 1,
+      "leiosCertificate": null,
+      "perasCertificate": null
+    },
+    "txCount": 1
+  },
+  "transactions": [
+    {
+      "index": 0,
+      "id": "b4c581e9cd1ffd3a9bc55097563ab956e22aec972f9c39c0a37af13d705e9b87",
+      "bodyKeys": [
+        0,
+        1,
+        2,
+        4,
+        14
+      ],
+      "inputs": [
+        "1994992142bf3f183d256970ad9797ac2ae72b7b99cf89a7f9a540f1529e27a6#0"
+      ],
+      "outputCount": 1,
+      "outputLovelace": "9997813247",
+      "fee": 186753,
+      "certificates": [
+        {
+          "type": 7,
+          "raw": [
+            7,
+            [
+              0,
+              "h'15dabc2b332881d736582a8373fc8abf0330ccbfc7fc920cca7eca0d'"
+            ],
+            2000000
+          ]
+        }
+      ],
+      "guards": [
+        {
+          "type": "key",
+          "hash": "7e2616e8eeb099a5efe287e3f5f5234d76499d7455d063a5656320ec"
+        }
+      ],
+      "witnesses": {
+        "keys": [
+          0
+        ],
+        "vkeyWitnessCount": 2
+      },
+      "auxiliaryData": null,
+      "isValid": true,
+      "txArrayElements": 4,
+      "blockTxBytes": 411
+    }
+  ]
+}

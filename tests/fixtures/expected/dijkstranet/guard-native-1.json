@@ -1,0 +1,82 @@
+{
+  "id": "guard-native-1",
+  "proves": "Guard (key 14) whose script credential is a native script with a require_guard leaf [6, [0, keyhash]] (native script type 6), plus that key hash as a second guard",
+  "network": "dijkstra",
+  "networkMagic": 6,
+  "block": {
+    "eraTag": 8,
+    "era": "dijkstra",
+    "blockNo": 183810,
+    "slot": 3849989,
+    "hash": "43d9808fdf877b7126f5a39c986d3f908702fd3e5d6f16c31c9b11a86fe3e3ad",
+    "prevHash": "28cec38a71084e8efb2ca52dc4abb752071adfc81f5547ba03819a5731a239c5",
+    "headerBodyElements": 10,
+    "headerVersionInfo": {
+      "highestSupportedMajor": 12,
+      "softwareTag": 0
+    },
+    "blockBodySize": 341,
+    "blockBodyHash": "e5904f35470f7411428bc60b5ca9bc365b81a9ef9e3f5ca63df75f475ecab2b4",
+    "issuerVkey": "410705a6f7c20c4d4903b5282312e9986b1fc8793ba3cff9fdf39bdb99bd3d2e",
+    "bytes": 1201,
+    "blockElements": 2,
+    "bodyShape": {
+      "elements": 3,
+      "transactions": 1,
+      "leiosCertificate": null,
+      "perasCertificate": null
+    },
+    "txCount": 1
+  },
+  "transactions": [
+    {
+      "index": 0,
+      "id": "f24a55086d3be6f1b5053854d723bb054cdacd5235a9461df7cdf2b7fb0b707f",
+      "bodyKeys": [
+        0,
+        1,
+        2,
+        14
+      ],
+      "inputs": [
+        "b4c581e9cd1ffd3a9bc55097563ab956e22aec972f9c39c0a37af13d705e9b87#0"
+      ],
+      "outputCount": 1,
+      "outputLovelace": "9997629750",
+      "fee": 183497,
+      "guards": [
+        {
+          "type": "script",
+          "hash": "99db7928f271097904c8834d8f4e32522c2e09ef4d8744d4c4f0f57f"
+        },
+        {
+          "type": "key",
+          "hash": "7e2616e8eeb099a5efe287e3f5f5234d76499d7455d063a5656320ec"
+        }
+      ],
+      "witnesses": {
+        "keys": [
+          0,
+          1
+        ],
+        "vkeyWitnessCount": 1,
+        "nativeScripts": [
+          {
+            "hash": "99db7928f271097904c8834d8f4e32522c2e09ef4d8744d4c4f0f57f",
+            "script": [
+              6,
+              [
+                0,
+                "h'7e2616e8eeb099a5efe287e3f5f5234d76499d7455d063a5656320ec'"
+              ]
+            ]
+          }
+        ]
+      },
+      "auxiliaryData": null,
+      "isValid": true,
+      "txArrayElements": 4,
+      "blockTxBytes": 337
+    }
+  ]
+}

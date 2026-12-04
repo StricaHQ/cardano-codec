@@ -3415,5 +3415,136 @@
       "parser": "conway",
       "kind": "block"
     }
-  ]
+  ],
+  "dijkstranet": {
+    "$comment": "DijkstraNet blocks: each file holds an [eraTag, block] message in hex; sha256 is that of the bytes.",
+    "blocks": [
+      {
+        "name": "conway-1",
+        "note": "Conway block (era tag 7) from epoch 14 with one tx carrying a 10-element pool registration (no BLS field)",
+        "file": "blocks/dijkstranet/conway-1.hex",
+        "expected": "expected/dijkstranet/conway-1.json",
+        "eraTag": 7,
+        "parser": "conway",
+        "sha256": "ae0b37566c26482d906207c58e2e18d657926c3fa4f4415deb01abfabd8ce7cc"
+      },
+      {
+        "name": "empty-1",
+        "note": "Dijkstra block with no transactions",
+        "file": "blocks/dijkstranet/empty-1.hex",
+        "expected": "expected/dijkstranet/empty-1.json",
+        "eraTag": 8,
+        "parser": "dijkstra",
+        "sha256": "76ff3be74b7557de04e446838ffdbf09802bf996b218f3700266cec4289808bb"
+      },
+      {
+        "name": "plain-1",
+        "note": "Dijkstra block with one ordinary payment tx (body keys 0,1,2,3 only)",
+        "file": "blocks/dijkstranet/plain-1.hex",
+        "expected": "expected/dijkstranet/plain-1.json",
+        "eraTag": 8,
+        "parser": "dijkstra",
+        "sha256": "59927e43fe8d66c823f7e1aa86c1acc04f7f76a3d27ecf551944293983e3a8f6"
+      },
+      {
+        "name": "subtx-1",
+        "note": "Top-level tx with two sub-transactions (body key 23)",
+        "file": "blocks/dijkstranet/subtx-1.hex",
+        "expected": "expected/dijkstranet/subtx-1.json",
+        "eraTag": 8,
+        "parser": "dijkstra",
+        "sha256": "6b99d91615b026102c484671529d28be17c8744062d6c8a637c6eb869d595d76"
+      },
+      {
+        "name": "subtx-spend-1",
+        "note": "Top-level tx spending both subtx-1 sub-transaction outputs by sub-tx hash; also carries one sub-transaction of its own",
+        "file": "blocks/dijkstranet/subtx-spend-1.hex",
+        "expected": "expected/dijkstranet/subtx-spend-1.json",
+        "eraTag": 8,
+        "parser": "dijkstra",
+        "sha256": "b78616909a1b6b373ae6ea7d777eaf857bf9b389e26b9b91ae1ff03e96354a92"
+      },
+      {
+        "name": "guard-v4-1",
+        "note": "Plutus V4 guard: body key 14 script credential, witness key 8 V4 script with that hash, redeemer tag 6",
+        "file": "blocks/dijkstranet/guard-v4-1.hex",
+        "expected": "expected/dijkstranet/guard-v4-1.json",
+        "eraTag": 8,
+        "parser": "dijkstra",
+        "sha256": "b5b9f696bbeac6a989130ca592702d46a6cac90fc71e036087317e7e5df853cb"
+      },
+      {
+        "name": "deposit-1",
+        "note": "Direct deposit (body key 25) into one reward account",
+        "file": "blocks/dijkstranet/deposit-1.hex",
+        "expected": "expected/dijkstranet/deposit-1.json",
+        "eraTag": 8,
+        "parser": "dijkstra",
+        "sha256": "b0c367099d227ce5127dfa6c3cca26dd2d579a621000c5a8f48a51e517f4a84b"
+      },
+      {
+        "name": "bls-pool-1",
+        "note": "Pool registration (cert 3, 11 elements) with a BLS key [pubkey(96), proof of possession(48)]",
+        "file": "blocks/dijkstranet/bls-pool-1.hex",
+        "expected": "expected/dijkstranet/bls-pool-1.json",
+        "eraTag": 8,
+        "parser": "dijkstra",
+        "sha256": "33dbc806a5af9d141eb75934f0995e21fd5462ccce2887987a4955ac25572313"
+      },
+      {
+        "name": "guard-nativecred-1",
+        "note": "Guard (key 14) whose credential is a native-script hash (script_pubkey leaf, no type-6 leaf); its sub-transaction carries required_top_level_guards (key 24) and spends an earlier sub-transaction output",
+        "file": "blocks/dijkstranet/guard-nativecred-1.hex",
+        "expected": "expected/dijkstranet/guard-nativecred-1.json",
+        "eraTag": 8,
+        "parser": "dijkstra",
+        "sha256": "54d52bef8c5bcd6f7563380b99ddce24f8462f64498ef644b4b200b682cee9e7"
+      },
+      {
+        "name": "guard-key-1",
+        "note": "Key-hash guard (body key 14 credential [0, keyhash]) plus a stake registration certificate",
+        "file": "blocks/dijkstranet/guard-key-1.hex",
+        "expected": "expected/dijkstranet/guard-key-1.json",
+        "eraTag": 8,
+        "parser": "dijkstra",
+        "sha256": "23fd466e943b47682a171da00578cd0a7582da3086ad1ab2d8d4c9d63939f120"
+      },
+      {
+        "name": "guard-native-1",
+        "note": "Guard (key 14) whose script credential is a native script with a require_guard leaf [6, [0, keyhash]] (native script type 6), plus that key hash as a second guard",
+        "file": "blocks/dijkstranet/guard-native-1.hex",
+        "expected": "expected/dijkstranet/guard-native-1.json",
+        "eraTag": 8,
+        "parser": "dijkstra",
+        "sha256": "dde29a29e6409f9d2055fa309e7ac088a6c3f982d76c72c8373352cee01fbeaa"
+      },
+      {
+        "name": "interval-1",
+        "note": "Account balance interval (body key 26, both bounds) and starting account balance interval (key 27, exact 0) on a registered stake account",
+        "file": "blocks/dijkstranet/interval-1.hex",
+        "expected": "expected/dijkstranet/interval-1.json",
+        "eraTag": 8,
+        "parser": "dijkstra",
+        "sha256": "b4936286b593e6a4eb00dcf497098f422398b9baee38d3971a047f0423d47086"
+      },
+      {
+        "name": "v4-refscript-1",
+        "note": "Output carrying a Plutus V4 reference script (script_ref [4, bytes], the 6-byte script ba0ca892 from guard-v4-1)",
+        "file": "blocks/dijkstranet/v4-refscript-1.hex",
+        "expected": "expected/dijkstranet/v4-refscript-1.json",
+        "eraTag": 8,
+        "parser": "dijkstra",
+        "sha256": "46014fd4b3d2ccd5d1beb0d3f73cbf569a5814b5eac0f5c0e0c74ba688e71f99"
+      },
+      {
+        "name": "mint-in-subtx-1",
+        "note": "Top-level tx with one sub-transaction that mints 1 token under a native sig policy (sub-tx body key 9)",
+        "file": "blocks/dijkstranet/mint-in-subtx-1.hex",
+        "expected": "expected/dijkstranet/mint-in-subtx-1.json",
+        "eraTag": 8,
+        "parser": "dijkstra",
+        "sha256": "774d5f1c19ee02ea45dd7b521b205c40a5c92823b17dbd80ad98e1ce14629056"
+      }
+    ]
+  }
 }

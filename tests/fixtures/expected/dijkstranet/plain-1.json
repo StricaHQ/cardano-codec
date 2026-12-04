@@ -1,0 +1,60 @@
+{
+  "id": "plain-1",
+  "proves": "Dijkstra block with one ordinary payment tx (body keys 0,1,2,3 only)",
+  "network": "dijkstra",
+  "networkMagic": 6,
+  "block": {
+    "eraTag": 8,
+    "era": "dijkstra",
+    "blockNo": 66639,
+    "slot": 1335119,
+    "hash": "c3e155c67cd0bb2830e24818d5f4caa1e0385706d7f2eeccea6dccede162a6b6",
+    "prevHash": "0a426cc9946adf7b975eb27852275b3b8f69750f6f861f97731d758e776bcc60",
+    "headerBodyElements": 10,
+    "headerVersionInfo": {
+      "highestSupportedMajor": 12,
+      "softwareTag": 0
+    },
+    "blockBodySize": 248,
+    "blockBodyHash": "6c4d74680e9401aac988582262482ea6a5042075a30b0165b9d34b7827b7bead",
+    "issuerVkey": "5d45c204e38b24d03c888dff2f7928b36b99732919e2ed751073267d7ee44385",
+    "bytes": 1107,
+    "blockElements": 2,
+    "bodyShape": {
+      "elements": 3,
+      "transactions": 1,
+      "leiosCertificate": null,
+      "perasCertificate": null
+    },
+    "txCount": 1
+  },
+  "transactions": [
+    {
+      "index": 0,
+      "id": "1a0f3695f4a2eb8ccc81cef4907fb2fb417656353afce622a9c4366eff8e109c",
+      "bodyKeys": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "inputs": [
+        "6d9f7400ff6290f77c052f83baa2ce54799044e45d07af7eb2a57b1f7640d0ac#0"
+      ],
+      "outputCount": 2,
+      "outputLovelace": "8497143367",
+      "fee": 166073,
+      "ttl": 1435061,
+      "witnesses": {
+        "keys": [
+          0
+        ],
+        "vkeyWitnessCount": 1
+      },
+      "auxiliaryData": null,
+      "isValid": true,
+      "txArrayElements": 4,
+      "blockTxBytes": 244
+    }
+  ]
+}

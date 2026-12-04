@@ -1,0 +1,101 @@
+{
+  "id": "bls-pool-1",
+  "proves": "Pool registration (cert 3, 11 elements) with a BLS key [pubkey(96), proof of possession(48)]",
+  "network": "dijkstra",
+  "networkMagic": 6,
+  "block": {
+    "eraTag": 8,
+    "era": "dijkstra",
+    "blockNo": 67479,
+    "slot": 1351585,
+    "hash": "8b55d6c3f17ec5a949c8feea5763117942b88dfb83f50acb8226856e3eb6dfe1",
+    "prevHash": "373a1d5ed00d0acd1db6c5a35f0e52b1a9f8c288123e741111b5965ec89db0db",
+    "headerBodyElements": 10,
+    "headerVersionInfo": {
+      "highestSupportedMajor": 12,
+      "softwareTag": 0
+    },
+    "blockBodySize": 886,
+    "blockBodyHash": "47537406efed3e342ca6d5d338d4acd432c60c51f15409fa82189d194f52c6d7",
+    "issuerVkey": "13080b51e12536eddd57d27d5a4cb73d90e2db0aa35b54805f1da3fb2c4c39bb",
+    "bytes": 1746,
+    "blockElements": 2,
+    "bodyShape": {
+      "elements": 3,
+      "transactions": 1,
+      "leiosCertificate": null,
+      "perasCertificate": null
+    },
+    "txCount": 1
+  },
+  "transactions": [
+    {
+      "index": 0,
+      "id": "91efd803162e58db214eff88c6a639a9e03cd56d683610017c333ce61c19f530",
+      "bodyKeys": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inputs": [
+        "44c8e0fb792791b5fc62c23ec1e0628d7ebe4bc9a405010297cb9110498683f1#0"
+      ],
+      "outputCount": 1,
+      "outputLovelace": "8491608056",
+      "fee": 194145,
+      "ttl": 1451513,
+      "certificates": [
+        {
+          "type": 3,
+          "kind": "pool_registration",
+          "elements": 11,
+          "operator": "5ec68a7cec550b2a79545d9dd3212daba74dd96780bc9c53baa089ce",
+          "vrfKeyhash": "34d26e70355ab23f1301941b7e028edfec4bf401525c74564b8c2e0cca262dde",
+          "blsKey": {
+            "pubkey": "938b11448795257fa3ef3931ca39adf059c523c4a2e3fae01eb2a36bc3c33b1abdc67a99c4768b855c38ab745126f4bc17295edf6be5da6e9d9a3fe82d463a6149f34ab0034193fa33d7491bd90d1d7485a062f72e57e04aee859d52986313e1",
+            "proofOfPossession": "92fd453967e3904b726aed536ca4cc3ca16954d2a946257197977bb06b0ae81deb159a257b54a2eb4079f792e6edb572"
+          },
+          "pledge": 0,
+          "cost": 10000000000,
+          "margin": [
+            1,
+            10
+          ],
+          "rewardAccount": "e0df5ef2ad8af90420c3631062f2df774a520713668076cd074977f556",
+          "rewardAccountBech32": "stake_test1ur04au4d3tusggxrvvgx9uklwa99ypcnv6q8dng8f9ml24sk03xuf",
+          "owners": [
+            "df5ef2ad8af90420c3631062f2df774a520713668076cd074977f556"
+          ],
+          "relayCount": 1,
+          "metadata": {
+            "url": "https://my-ip.at/test/dijkstrapool.metadata.json",
+            "hash": "7a4306c9c77e95431853f42e101dc44205f4ee4b15e0051603f66931dcbd8dd5"
+          }
+        },
+        {
+          "type": 2,
+          "raw": [
+            2,
+            [
+              0,
+              "h'df5ef2ad8af90420c3631062f2df774a520713668076cd074977f556'"
+            ],
+            "h'5ec68a7cec550b2a79545d9dd3212daba74dd96780bc9c53baa089ce'"
+          ]
+        }
+      ],
+      "witnesses": {
+        "keys": [
+          0
+        ],
+        "vkeyWitnessCount": 3
+      },
+      "auxiliaryData": null,
+      "isValid": true,
+      "txArrayElements": 4,
+      "blockTxBytes": 882
+    }
+  ]
+}

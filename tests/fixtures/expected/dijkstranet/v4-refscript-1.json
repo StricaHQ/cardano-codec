@@ -1,0 +1,68 @@
+{
+  "id": "v4-refscript-1",
+  "proves": "Output carrying a Plutus V4 reference script (script_ref [4, bytes], the 6-byte script ba0ca892 from guard-v4-1)",
+  "network": "dijkstra",
+  "networkMagic": 6,
+  "block": {
+    "eraTag": 8,
+    "era": "dijkstra",
+    "blockNo": 183812,
+    "slot": 3850043,
+    "hash": "31125c9ab9c8d8f171937966cbae8a62601e90866e7f4562969a92d05ccce807",
+    "prevHash": "6d28195a470136c8ef275b52a9581d0e685c75811658aa64f2a7daef6f5d04ae",
+    "headerBodyElements": 10,
+    "headerVersionInfo": {
+      "highestSupportedMajor": 12,
+      "softwareTag": 0
+    },
+    "blockBodySize": 313,
+    "blockBodyHash": "d8f2d6d2d2a8f8cdee53d66bd2997e9a640cf1618b52124c490ebc48f49fda4c",
+    "issuerVkey": "4dc1f97115d80c18f767686cbfe48ac4843fab1b3133c5e127f815f38de2daed",
+    "bytes": 1173,
+    "blockElements": 2,
+    "bodyShape": {
+      "elements": 3,
+      "transactions": 1,
+      "leiosCertificate": null,
+      "perasCertificate": null
+    },
+    "txCount": 1
+  },
+  "transactions": [
+    {
+      "index": 0,
+      "id": "07163852ecaf206debe7d5278e7a591c970a58448ba98693253dc48f67073306",
+      "bodyKeys": [
+        0,
+        1,
+        2
+      ],
+      "inputs": [
+        "814836fcf6b22d3ab33d7ad71cfc0170fd6ea20dae9038ae2689b85ece206a63#0"
+      ],
+      "outputCount": 2,
+      "outputLovelace": "9997283172",
+      "fee": 173377,
+      "witnesses": {
+        "keys": [
+          0
+        ],
+        "vkeyWitnessCount": 1
+      },
+      "auxiliaryData": null,
+      "isValid": true,
+      "txArrayElements": 4,
+      "blockTxBytes": 309,
+      "referenceScripts": [
+        {
+          "output": 0,
+          "scriptRefCbor": "d81849820446450102002499",
+          "language": 4,
+          "scriptBytes": "450102002499",
+          "hash": "ba0ca892c35aeb110ea3e125f5feded76ca7c84246ee9dd7581e86b6",
+          "hashSource": "blake2b-224 of (0x04 || script bytes); same script as guard-v4-1 witness key 8"
+        }
+      ]
+    }
+  ]
+}

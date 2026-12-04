@@ -1,0 +1,119 @@
+{
+  "id": "subtx-1",
+  "proves": "Top-level tx with two sub-transactions (body key 23)",
+  "network": "dijkstra",
+  "networkMagic": 6,
+  "block": {
+    "eraTag": 8,
+    "era": "dijkstra",
+    "blockNo": 101801,
+    "slot": 2059298,
+    "hash": "18d6c6cacb5d6d482926b13045e6b9ebf7a1fc7399a69c9583e733c7e3105146",
+    "prevHash": "d6204451cd1d4de752888e90fb29d6241630877e0ff41aaa07ea3e83a71190a3",
+    "headerBodyElements": 10,
+    "headerVersionInfo": {
+      "highestSupportedMajor": 12,
+      "softwareTag": 69
+    },
+    "blockBodySize": 842,
+    "blockBodyHash": "46fcf479aa114b2bdea029de125c06cf4890b3ef1e589a808c7b08d18f4a3941",
+    "issuerVkey": "d38fa0df0b97ba60087bb63c3b38b03850ce43aa0e53a4497151888be1ca5275",
+    "bytes": 1703,
+    "blockElements": 2,
+    "bodyShape": {
+      "elements": 3,
+      "transactions": 1,
+      "leiosCertificate": null,
+      "perasCertificate": null
+    },
+    "txCount": 1
+  },
+  "transactions": [
+    {
+      "index": 0,
+      "id": "1777608f1e9ce0d46c5edef8ab86d44aa1cefdaf1657f6a699808c69e216569d",
+      "bodyKeys": [
+        0,
+        1,
+        2,
+        3,
+        18,
+        23
+      ],
+      "inputs": [
+        "71468cb16e7298f6e5118f66b6e4c2c469b848271a459e6f2ebdfb04ce097bd9#3",
+        "71468cb16e7298f6e5118f66b6e4c2c469b848271a459e6f2ebdfb04ce097bd9#2"
+      ],
+      "outputCount": 2,
+      "outputLovelace": "4999141088",
+      "fee": 192209,
+      "ttl": 2060611,
+      "referenceInputs": [
+        "71468cb16e7298f6e5118f66b6e4c2c469b848271a459e6f2ebdfb04ce097bd9#0",
+        "71468cb16e7298f6e5118f66b6e4c2c469b848271a459e6f2ebdfb04ce097bd9#1"
+      ],
+      "witnesses": {
+        "keys": [
+          0
+        ],
+        "vkeyWitnessCount": 1
+      },
+      "auxiliaryData": null,
+      "subTransactions": [
+        {
+          "subIndex": 0,
+          "parentTxId": "1777608f1e9ce0d46c5edef8ab86d44aa1cefdaf1657f6a699808c69e216569d",
+          "id": "303b66a7cbb662a2e4def10d95faa127df44bef30b604df43137aca22ee21509",
+          "bodyKeys": [
+            0,
+            1,
+            3
+          ],
+          "inputs": [
+            "71468cb16e7298f6e5118f66b6e4c2c469b848271a459e6f2ebdfb04ce097bd9#0"
+          ],
+          "outputCount": 1,
+          "outputLovelace": "2500492886",
+          "ttl": 2060611,
+          "witnesses": {
+            "keys": [
+              0
+            ],
+            "vkeyWitnessCount": 1
+          },
+          "auxiliaryData": null,
+          "subTxArrayElements": 3,
+          "subTxBytes": 218
+        },
+        {
+          "subIndex": 1,
+          "parentTxId": "1777608f1e9ce0d46c5edef8ab86d44aa1cefdaf1657f6a699808c69e216569d",
+          "id": "81538a1cce18928cedbc49c311d4f7f2fd912a84d44c0bdba3ddfbb5cb08857e",
+          "bodyKeys": [
+            0,
+            1,
+            3
+          ],
+          "inputs": [
+            "71468cb16e7298f6e5118f66b6e4c2c469b848271a459e6f2ebdfb04ce097bd9#1"
+          ],
+          "outputCount": 1,
+          "outputLovelace": "2500000000",
+          "ttl": 2060611,
+          "witnesses": {
+            "keys": [
+              0
+            ],
+            "vkeyWitnessCount": 1
+          },
+          "auxiliaryData": null,
+          "subTxArrayElements": 3,
+          "subTxBytes": 218
+        }
+      ],
+      "isValid": true,
+      "txArrayElements": 4,
+      "blockTxBytes": 838
+    }
+  ]
+}
