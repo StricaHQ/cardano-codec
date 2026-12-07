@@ -281,8 +281,7 @@ Types for every parser result ship with the package:
 import type { CborNode } from "@stricahq/cbors";
 import { conway, types } from "@stricahq/cardano-codec";
 
-// types.ByronTypes, types.AlonzoTypes, types.BabbageTypes, types.ConwayTypes, types.DijkstraTypes,
-// types.OuroborosTypes
+// types.ByronTypes, types.AlonzoTypes, types.BabbageTypes, types.ConwayTypes, types.DijkstraTypes
 const parse = (block: CborNode): types.ConwayTypes.ConwayBlock => conway.parseBlock(block);
 ```
 
