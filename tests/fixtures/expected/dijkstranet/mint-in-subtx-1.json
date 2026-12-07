@@ -1,0 +1,106 @@
+{
+  "id": "mint-in-subtx-1",
+  "proves": "Top-level tx with one sub-transaction that mints 1 token under a native sig policy (sub-tx body key 9)",
+  "network": "dijkstra",
+  "networkMagic": 6,
+  "block": {
+    "eraTag": 8,
+    "era": "dijkstra",
+    "blockNo": 183814,
+    "slot": 3850087,
+    "hash": "4759e06151ba2c9ef9d64dfc77b99ce709f1b60f61e211f41f6e3f49e246dcc3",
+    "prevHash": "4831003ed47a8b6474fa3366e635008c8241fcf6f40e703f9880be156e853e9f",
+    "headerBodyElements": 10,
+    "headerVersionInfo": {
+      "highestSupportedMajor": 12,
+      "softwareTag": 0
+    },
+    "blockBodySize": 574,
+    "blockBodyHash": "0f90b8777032934e87ad7e8b9201070f1f05d539f37dc6d13fd2188f0351411c",
+    "issuerVkey": "4dc1f97115d80c18f767686cbfe48ac4843fab1b3133c5e127f815f38de2daed",
+    "bytes": 1434,
+    "blockElements": 2,
+    "bodyShape": {
+      "elements": 3,
+      "transactions": 1,
+      "leiosCertificate": null,
+      "perasCertificate": null
+    },
+    "txCount": 1
+  },
+  "transactions": [
+    {
+      "index": 0,
+      "id": "6aa5824b18ed47a44667643a8dcc05258c21bd7ba6edf10ea69aa727946d7014",
+      "bodyKeys": [
+        0,
+        1,
+        2,
+        23
+      ],
+      "inputs": [
+        "07163852ecaf206debe7d5278e7a591c970a58448ba98693253dc48f67073306#1"
+      ],
+      "outputCount": 1,
+      "outputLovelace": "9987083172",
+      "fee": 200000,
+      "witnesses": {
+        "keys": [
+          0
+        ],
+        "vkeyWitnessCount": 1
+      },
+      "auxiliaryData": null,
+      "subTransactions": [
+        {
+          "subIndex": 0,
+          "parentTxId": "6aa5824b18ed47a44667643a8dcc05258c21bd7ba6edf10ea69aa727946d7014",
+          "id": "305ba7dce5abd9e05ac313101f296128b4b1ef8aba2217bfbd7524ea665bbeb9",
+          "bodyKeys": [
+            0,
+            1,
+            9
+          ],
+          "inputs": [
+            "07163852ecaf206debe7d5278e7a591c970a58448ba98693253dc48f67073306#0"
+          ],
+          "outputCount": 1,
+          "outputLovelace": "10000000",
+          "mint": [
+            {
+              "policy": "d434987f96cf542ac7a0983b4264752110dadbada19a94ae8c7a1f89",
+              "assets": [
+                {
+                  "name": "41325f74657374",
+                  "quantity": 1
+                }
+              ]
+            }
+          ],
+          "witnesses": {
+            "keys": [
+              0,
+              1
+            ],
+            "vkeyWitnessCount": 1,
+            "nativeScripts": [
+              {
+                "hash": "d434987f96cf542ac7a0983b4264752110dadbada19a94ae8c7a1f89",
+                "script": [
+                  0,
+                  "h'7e2616e8eeb099a5efe287e3f5f5234d76499d7455d063a5656320ec'"
+                ]
+              }
+            ]
+          },
+          "auxiliaryData": null,
+          "subTxArrayElements": 3,
+          "subTxBytes": 339
+        }
+      ],
+      "isValid": true,
+      "txArrayElements": 4,
+      "blockTxBytes": 570
+    }
+  ]
+}

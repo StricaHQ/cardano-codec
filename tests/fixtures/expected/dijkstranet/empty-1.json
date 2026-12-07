@@ -1,0 +1,32 @@
+{
+  "id": "empty-1",
+  "proves": "Dijkstra block with no transactions",
+  "network": "dijkstra",
+  "networkMagic": 6,
+  "block": {
+    "eraTag": 8,
+    "era": "dijkstra",
+    "blockNo": 182683,
+    "slot": 3824863,
+    "hash": "863939f7695cedb34c8cb162b60ee6ab614648d205c4094d7e94588abc3a9cc5",
+    "prevHash": "d6790668c0af9a88c2921cf7bdc5830fe5c48535f164e9ba961c04e976735e77",
+    "headerBodyElements": 10,
+    "headerVersionInfo": {
+      "highestSupportedMajor": 12,
+      "softwareTag": 0
+    },
+    "blockBodySize": 4,
+    "blockBodyHash": "c93a1b1497883589d7ec8abb158c9b66c311ac8d45be74610bf889443daec967",
+    "issuerVkey": "5d45c204e38b24d03c888dff2f7928b36b99732919e2ed751073267d7ee44385",
+    "bytes": 862,
+    "blockElements": 2,
+    "bodyShape": {
+      "elements": 3,
+      "transactions": 0,
+      "leiosCertificate": null,
+      "perasCertificate": null
+    },
+    "txCount": 0
+  },
+  "transactions": []
+}
