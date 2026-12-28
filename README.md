@@ -162,14 +162,15 @@ Transaction parsers read the transactions of earlier eras too, except for what a
 
 A Dijkstra block is `[header, [transactions, leios_certificate / nil, peras_certificate / nil]]`, and each transaction in it carries its own witness set, auxiliary data and validity flag: `[body, witness_set, auxiliary_data / nil, is_valid]`. `dijkstra.parseBlock` returns each transaction with its body fields plus `witnesses`, `auxiliaryData` (`null` when absent) and `isValid`, and the block's `leiosCertificate` (`{ signers, signature }`) and `perasCertificate` (hex), each `null` when absent. A block or block body of any other length, or a Leios certificate that is not `[signers, signature]`, throws. It also keeps the Conway view over the same top-level transactions: `witnesses[i]`, `auxiliaryDataMap` and `invalidTransactions`. Every field of a Conway transaction is there too. The header is Dijkstra's own (below).
 
-The header body has 12 elements in the CDDL and 10 on a node without Leios. Element 9 is `[highestSupportedMajor, softwareTag]` in both, returned under those names in place of `protocolVersion`: its second number is a software tag, not a minor version. `containsLeiosCert` and `ebAnnouncement` (`{ hash, size }`, or `null` when nil) are read from a 12-element header and absent from a 10-element one. Any other length throws.
+The header body has 12 elements in the CDDL and 10 on a node without Leios. Element 9 is `[highestSupportedMajor, softwareTag]` in both, returned under those names in place of `protocolVersion`: its second number is a software tag, not a minor version. `containsLeiosCert` and `ebAnnouncement` (`{ hash, size }`, or `null` when nil) are read from a 12-element header and absent from a 10-element one. Any other length throws. The block hash follows the length too: with 12 elements it is blake2b-256 over the header body's bytes followed by the raw KES signature (no CBOR length prefix), with 10 over the whole header.
 
-A transaction outside a block is `[body, witness_set, auxiliary_data / nil]`, or `[body, witness_set, true, auxiliary_data / nil]`. That is the same length as a Shelley to Mary transaction, so pass it to the dijkstra parser when you know it is a Dijkstra one:
+A transaction outside a block has one of three layouts, and `dijkstra.parseStandaloneTransaction` reads them all: `[body, witness_set, auxiliary_data / nil, is_valid]`, as in a block, or, as submitted, `[body, witness_set, auxiliary_data / nil]` or `[body, witness_set, true, auxiliary_data / nil]`. `isValid` is `true` for the submitted ones; `false` as the third element throws. The three-element one is as long as a Shelley to Mary transaction, so pass it to the dijkstra parser when you know it is a Dijkstra one:
 
 ```js
 const tx = dijkstra.parseStandaloneTransaction(decodeAnnotated(txBytes, { maxDepth: Infinity }));
 tx.hash;            // transaction id
 tx.witnesses;       // witness set
+tx.isValid;         // the validity flag
 tx.subTransactions; // [{ hash, inputs, outputs, …, witnesses, auxiliaryData }], if the body has key 23
 ```
 
@@ -330,7 +331,7 @@ Also check:
 yarn test
 ```
 
-The specs parse real blocks and transactions of every era and check them against the values the ledger records for them and against snapshots of the full output. Synthetic CBOR covers the shapes no real fixture has. Dijkstra is checked against real DijkstraNet blocks and values found independently of this codec, and against hand-built CBOR for what no block has yet.
+The specs parse real blocks and transactions of every era and check them against the values the ledger records for them and against snapshots of the full output. Synthetic CBOR covers the shapes no real fixture has. Dijkstra is checked against real blocks of both header lengths and values found independently of this codec, and against hand-built CBOR for what no block has yet.
 
 ## API Doc
 

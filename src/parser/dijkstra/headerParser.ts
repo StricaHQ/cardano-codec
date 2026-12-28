@@ -1,10 +1,14 @@
 import { CborNode } from "@stricahq/cbors";
 import { Header } from "../../types/dijkstraTypes";
-import { encoded, hex, isNil, items, num } from "../../utils/node";
+import { bytes, encoded, hex, isNil, items, num } from "../../utils/node";
 import * as utils from "../../utils/utils";
 import { bool } from "./node";
 
-// A header body has 12 elements, or 10 on a node without Leios, which leaves out the last two. Both end element 9 with header_version_info.
+/**
+ * A header body has 12 elements, or 10 on a node without Leios, which leaves out the last two.
+ * The block hash follows that length: with 12 it covers the header body's bytes and then the KES
+ * signature without its CBOR length prefix, with 10 the whole header.
+ */
 export const parseHeader = (header: CborNode): Header => {
   const [headerBody, kesSignature] = items(header);
   const body = items(headerBody);
@@ -14,7 +18,11 @@ export const parseHeader = (header: CborNode): Header => {
   const vrfResult = items(body[5]);
   const operationalCert = items(body[8]);
   const [highestSupportedMajor, softwareTag] = items(body[9]);
-  const headerHash = utils.createHash32(encoded(header));
+  const headerHash = utils.createHash32(
+    body.length === 12
+      ? utils.concatBytes(encoded(headerBody), bytes(kesSignature))
+      : encoded(header)
+  );
 
   const result: Header = {
     kesSignature: hex(kesSignature),
