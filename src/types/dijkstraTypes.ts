@@ -628,16 +628,15 @@ export type Transaction = SubTransactionBody & {
   startingAccountBalanceIntervals?: Array<AccountBalanceInterval>;
 };
 
-/** A transaction outside a block: `[body, witness_set, auxiliary_data / nil]`. */
-export type StandaloneTransaction = Transaction & {
+/** A transaction in a block: `[body, witness_set, auxiliary_data / nil, is_valid]`. */
+export type BlockTransaction = Transaction & {
   witnesses: Witnesses;
   auxiliaryData: AuxiliaryData | null;
-};
-
-/** A transaction in a block: `[body, witness_set, auxiliary_data / nil, is_valid]`. */
-export type BlockTransaction = StandaloneTransaction & {
   isValid: boolean;
 };
+
+/** A transaction outside a block; `isValid` is true when it carries no flag. */
+export type StandaloneTransaction = BlockTransaction;
 
 export type InvalidTransaction = number;
 

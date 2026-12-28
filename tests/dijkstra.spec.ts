@@ -397,7 +397,7 @@ const subTransaction = (fields: Array<[number, unknown]>) => [body(fields, false
 describe("header body length (hand-built headers)", () => {
   const ebHash = bytes(0xeb, 32);
 
-  it("reads containsLeiosCert and ebAnnouncement from a 12-element header (hand-built; no real one exists)", () => {
+  it("reads containsLeiosCert and ebAnnouncement from a 12-element header (hand-built)", () => {
     const header = dijkstra.parseHeader(
       headerWith([...headerBodyItems.map(raw), true, [ebHash, 4096]])
     );
@@ -512,7 +512,7 @@ describe("standalone transaction (built from plain-1's items)", () => {
       plainExpected.transactions[0].witnesses.vkeyWitnessCount
     );
     expect(tx.auxiliaryData).toBeNull();
-    expect(tx).not.toHaveProperty("isValid");
+    expect(tx.isValid).toBe(true);
   });
 
   it("reads the 4-element form with true third", () => {
@@ -520,18 +520,24 @@ describe("standalone transaction (built from plain-1's items)", () => {
       build([raw(plainBody), raw(plainWitnesses), true, raw(plainAux)])
     );
     expect(tx.hash).toBe(expectedId);
+    expect(tx.auxiliaryData).toBeNull();
+    expect(tx.isValid).toBe(true);
   });
 
   it("throws on the 4-element form with false third", () => {
     expect(() =>
       dijkstra.parseStandaloneTransaction(build([raw(plainBody), raw(plainWitnesses), false, null]))
-    ).toThrow("Expected a transaction of 3 elements, or of 4 with true as the third");
+    ).toThrow("Expected a transaction of 3 elements, or of 4 with is_valid last or true third");
   });
 
-  it("throws on the block form, flag last", () => {
-    expect(() =>
-      dijkstra.parseStandaloneTransaction(build([raw(plainBody), raw(plainWitnesses), null, true]))
-    ).toThrow("Expected a transaction of 3 elements, or of 4 with true as the third");
+  it.each([true, false])("reads the block form, flag last: %s", (isValid) => {
+    const aux = new Map([[674, "hi"]]);
+    const tx = dijkstra.parseStandaloneTransaction(
+      build([raw(plainBody), raw(plainWitnesses), aux, isValid])
+    );
+    expect(tx.hash).toBe(expectedId);
+    expect(tx.auxiliaryData).toEqual({ metadata: [{ label: 674, data: "hi" }] });
+    expect(tx.isValid).toBe(isValid);
   });
 });
 

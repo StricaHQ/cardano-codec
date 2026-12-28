@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { EncodedCbor, encode } from "@stricahq/cbors";
+import { dijkstra } from "../src/index";
 import { decodeCbor } from "./helpers/build";
 import {
   blockFixtures,
@@ -42,9 +43,24 @@ describe.each(blockFixtures)("$era block ($name)", (fx) => {
     expect(header.operationalCert.sequenceNumber).toBe(expected.operationalCert!.sequenceNumber);
   });
 
-  it("reads the protocol version", () => {
-    expect(header.protocolVersion).toEqual(expected.protocolVersion);
-  });
+  if (fx.era === "Dijkstra") {
+    it("reads the header version info", () => {
+      expect([header.highestSupportedMajor, header.softwareTag]).toEqual(
+        expected.headerVersionInfo
+      );
+    });
+
+    it("reads each transaction the same on its own as in the block", () => {
+      const written = decodeCbor(loadCbor(fx.file)).at(1)!.at(0)!.items!;
+      expect(written.map((tx) => dijkstra.parseStandaloneTransaction(tx))).toEqual(
+        block.transactions
+      );
+    });
+  } else {
+    it("reads the protocol version", () => {
+      expect(header.protocolVersion).toEqual(expected.protocolVersion);
+    });
+  }
 
   it("carries one witness set per transaction", () => {
     expect(block.witnesses).toHaveLength(expected.txCount);
@@ -58,7 +74,17 @@ describe.each(blockFixtures)("$era block ($name)", (fx) => {
 
 // Over node-to-node a block comes as [era, block], with eras numbered in this order, and the
 // inner node goes straight to the parser.
-const ERAS = ["Byron EBB", "Byron", "Shelley", "Allegra", "Mary", "Alonzo", "Babbage", "Conway"];
+const ERAS = [
+  "Byron EBB",
+  "Byron",
+  "Shelley",
+  "Allegra",
+  "Mary",
+  "Alonzo",
+  "Babbage",
+  "Conway",
+  "Dijkstra",
+];
 
 describe("a block inside [era, block]", () => {
   it("parses the same as on its own", () => {

@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { CborNode } from "@stricahq/cbors";
-import { byron, alonzo, babbage, conway } from "../../src/index";
+import { byron, alonzo, babbage, conway, dijkstra } from "../../src/index";
 import { decodeCbor } from "./build";
 
 const FIXTURES = path.join(process.cwd(), "tests", "fixtures");
@@ -31,6 +31,8 @@ export type BlockFixture = {
     epoch?: number;
     operationalCert?: { hotVKey: string; sequenceNumber: number };
     protocolVersion?: [number, number];
+    /** Dijkstra's, in place of a protocol version. */
+    headerVersionInfo?: [number, number];
   };
 };
 
@@ -91,7 +93,7 @@ export const txFixtures: Array<TxFixture> = manifest.transactions;
 export const deepFixtures: Array<DeepFixture> = manifest.deep;
 export const syntheticFixtures: Array<SyntheticFixture> = manifest.synthetic;
 
-const parsers: Record<string, Parsed> = { byron, alonzo, babbage, conway };
+const parsers: Record<string, Parsed> = { byron, alonzo, babbage, conway, dijkstra };
 
 /** A plain Uint8Array, as browsers have: a Buffer would mask a Buffer-only call in a parser. */
 export const loadCbor = (file: string): Uint8Array =>

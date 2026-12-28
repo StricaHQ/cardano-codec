@@ -48,6 +48,7 @@ import * as utils from "../../utils/utils";
 import { parseDijkstraNativeScript } from "../common";
 import { parseWitnessMap } from "./witnessesParser";
 import { parseAuxiliaryData } from "./auxiliaryDataParser";
+import { bool } from "./node";
 
 // Tag 258 may wrap every set, which items() looks through.
 
@@ -1109,24 +1110,29 @@ export const parseTransaction = (trx: CborNode): Transaction => parseBody(trx, f
 export const parseSubTransactionBody = (trx: CborNode): SubTransactionBody => parseBody(trx, true);
 
 /**
- * A transaction outside a block, as submitted or as a mempool returns it:
- * `[body, witness_set, auxiliary_data / nil]`, or `[body, witness_set, true, auxiliary_data / nil]`.
- * The four-element form is accepted only with `true`.
+ * A transaction outside a block. A node and db-sync write it as a block does,
+ * `[body, witness_set, auxiliary_data / nil, is_valid]`. A submitted one is
+ * `[body, witness_set, auxiliary_data / nil]` or `[body, witness_set, true, auxiliary_data / nil]`,
+ * and always valid: the ledger rejects `false` there.
  */
 export const parseStandaloneTransaction = (tx: CborNode): StandaloneTransaction => {
   const fields = items(tx);
-  let auxiliaryData: CborNode;
-  if (fields.length === 3) {
-    auxiliaryData = fields[2];
+  let auxiliaryData = fields[2];
+  let isValid = true;
+  if (fields.length === 4 && fields[3].kind === "bool") {
+    isValid = bool(fields[3]);
   } else if (fields.length === 4 && fields[2].kind === "bool" && fields[2].value === true) {
     auxiliaryData = fields[3];
-  } else {
-    throw new Error("Expected a transaction of 3 elements, or of 4 with true as the third");
+  } else if (fields.length !== 3) {
+    throw new Error(
+      "Expected a transaction of 3 elements, or of 4 with is_valid last or true third"
+    );
   }
   return {
     ...parseTransaction(fields[0]),
     witnesses: parseWitnessMap(fields[1]),
     auxiliaryData: isNil(auxiliaryData) ? null : parseAuxiliaryData(auxiliaryData),
+    isValid,
   };
 };
 

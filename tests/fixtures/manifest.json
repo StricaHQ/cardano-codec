@@ -237,6 +237,35 @@
           0
         ]
       }
+    },
+    {
+      "name": "dijkstra",
+      "note": "Dijkstra block with a 12-element header, 2 txs, one with auxiliary data",
+      "file": "blocks/dijkstra.hex",
+      "era": "Dijkstra",
+      "parser": "dijkstra",
+      "epoch": 1525,
+      "expected": {
+        "hash": "d46ee8cb579a0332c49cb6e50447beffa5dc32b67a5a4678c1f83e5da4245a44",
+        "blockHeight": 5004685,
+        "slot": 131793856,
+        "txCount": 2,
+        "txHashes": [
+          "8ee37c42845deae05bbfe82a7c180c9152412696a275f8db0dc9a4a8ceb5436d",
+          "c1e7d1f62d67ec375e5c775a99c5ad71ce6abfe0a2d945fc7d778b9f30e02466"
+        ],
+        "metadataTxIndexes": [
+          0
+        ],
+        "operationalCert": {
+          "hotVKey": "45aab1b039eda4b28b9f29251e3a2158be80f098ddfb806b56a5ac8acab8edf6",
+          "sequenceNumber": 1
+        },
+        "headerVersionInfo": [
+          12,
+          786704
+        ]
+      }
     }
   ],
   "transactions": [
